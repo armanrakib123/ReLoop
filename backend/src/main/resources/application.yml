@@ -1,0 +1,44 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: reloop-platform
+  datasource:
+    url: jdbc:h2:mem:reloopdb;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+reloop:
+  security:
+    jwt-secret: ${RELOOP_JWT_SECRET:reloop-enterprise-circular-economy-256-bit-signing-key-dev-only-2026}
+    jwt-expiration-ms: 86400000
+  finance:
+    platform-commission-rate: 0.03
+    vat-rate: 0.05
+  logistics:
+    weight-discrepancy-tolerance-pct: 2.0
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

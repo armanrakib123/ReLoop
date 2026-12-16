@@ -1,0 +1,122 @@
+:root {
+  --bg: #07111a;
+  --panel: #0e1b28;
+  --panel-2: #132435;
+  --border: #1e354d;
+  --text: #e6f0f8;
+  --muted: #8ea6be;
+  --emerald: #10b981;
+  --emerald-soft: rgba(16, 185, 129, 0.14);
+  --cyan: #06b6d4;
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+  --indigo: #6366f1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at top right, #0f293a 0%, var(--bg) 52%);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(19, 36, 53, 0.92), rgba(14, 27, 40, 0.96));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.16s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #032016;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+
+.btn-secondary {
+  background: var(--panel-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+.btn-secondary:hover { border-color: var(--cyan); }
+
+.btn-danger {
+  background: rgba(244, 63, 94, 0.16);
+  color: #fda4af;
+  border-color: rgba(244, 63, 94, 0.35);
+}
+
+.input {
+  width: 100%;
+  background: #09141f;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 13px;
+  outline: none;
+}
+.input:focus {
+  border-color: var(--emerald);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: rgba(142, 166, 190, 0.14);
+  color: var(--text);
+}
+.badge-green { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+.badge-amber { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+.badge-red { background: rgba(244, 63, 94, 0.16); color: #fda4af; }
+.badge-cyan { background: rgba(6, 182, 212, 0.16); color: #67e8f9; }
+
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+}
+td {
+  padding: 11px 8px;
+  border-bottom: 1px solid rgba(30, 53, 77, 0.55);
+  vertical-align: top;
+}
